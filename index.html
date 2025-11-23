@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Sunya | Enterprise Software Solutions</title>
+
+    <meta
+      name="description"
+      content="Tech Sunya is a student-led development collective at Poornima University specializing in React, Flutter, and AI automation solutions."
+    />
+    <meta
+      name="keywords"
+      content="Web Development, Jaipur, Flutter, AI, Poornima University, Software Agency, Tech Sunya"
+    />
+    <meta name="author" content="Sameer Beniwal" />
+    <meta name="theme-color" content="#050507" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <div class="scroll-progress"></div>
+
+    <div class="cursor-system">
+      <div class="cursor-dot"></div>
+      <div class="cursor-outline">
+        <span class="corner c-tl"></span>
+        <span class="corner c-tr"></span>
+        <span class="corner c-bl"></span>
+        <span class="corner c-br"></span>
+      </div>
+      <div class="cursor-ripple"></div>
+    </div>
+
+    <nav class="navbar">
+      <a href="#top" class="logo hover-trigger" aria-label="Tech Sunya Home">
+        <div class="logo-mark">
+          <div class="ring"></div>
+          <div class="dot"></div>
+        </div>
+        <span>TECH SUNYA<span class="accent">.</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a
+            href="#services"
+            class="hover-trigger scramble-text"
+            data-value="Services"
+            >Services</a
+          >
+        </li>
+        <li>
+          <a href="#work" class="hover-trigger scramble-text" data-value="Work"
+            >Work</a
+          >
+        </li>
+        <li>
+          <a
+            href="#tech"
+            class="hover-trigger scramble-text"
+            data-value="Arsenal"
+            >Arsenal</a
+          >
+        </li>
+        <li>
+          <a
+            href="#team"
+            class="hover-trigger scramble-text"
+            data-value="The Squad"
+            >The Squad</a
+          >
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="cta-btn hover-trigger magnetic desktop-cta"
+          >Let's Talk</a
+        >
+        <button class="mobile-toggle hover-trigger" aria-label="Open Menu">
+          <i class="ri-menu-3-line"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu-overlay">
+      <button class="close-menu hover-trigger" aria-label="Close Menu">
+        <i class="ri-close-line"></i>
+      </button>
+      <nav class="mobile-nav-links">
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#work" class="mobile-link">Work</a>
+        <a href="#tech" class="mobile-link">Arsenal</a>
+        <a href="#team" class="mobile-link">The Squad</a>
+        <a href="#contact" class="cta-btn mobile-cta">Let's Talk</a>
+      </nav>
+    </div>
+
+    <header class="hero" id="top">
+      <div class="hero-gradient-layer"></div>
+      <div class="hero-content">
+        <div class="fade-in-up">
+          <span class="status-pill">
+            <span class="pulse-dot"></span> OPEN FOR COMMISSIONS
+          </span>
+        </div>
+        <h1 class="fade-in-up delay-1">
+          WE ENGINEER<br />
+          <span class="typewriter-text"></span>
+        </h1>
+        <p class="fade-in-up delay-2">
+          A full-stack development collective. We turn complex problems into
+          elegant, scalable software starting from ground zero.
+        </p>
+        <div class="fade-in-up delay-3 btn-group">
+          <a href="#work" class="cta-btn big hover-trigger magnetic"
+            >View Our Work</a
+          >
+          <a href="#contact" class="secondary-btn hover-trigger magnetic"
+            >Get a Quote</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <div class="deployment-strip reveal-on-scroll">
+      <p class="deployment-label">OPERATIONAL AT POORNIMA UNIVERSITY:</p>
+      <div class="deployment-logos">
+        <div class="dept-item hover-trigger">
+          <i class="ri-building-4-line" aria-hidden="true"></i>
+          <span>Admin Dept.</span>
+        </div>
+        <div class="dept-line"></div>
+        <div class="dept-item hover-trigger">
+          <i class="ri-book-open-line" aria-hidden="true"></i>
+          <span>Central Library</span>
+        </div>
+        <div class="dept-line"></div>
+        <div class="dept-item hover-trigger">
+          <i class="ri-notification-badge-line" aria-hidden="true"></i>
+          <span>Exam Cell</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-strip reveal-on-scroll">
+      <div class="stat-item">
+        <h3 class="counter" data-target="24">0</h3>
+        <p>Aug '24 Launch</p>
+      </div>
+      <div class="stat-item">
+        <h3><span class="counter" data-target="100">0</span>%</h3>
+        <p>System Uptime</p>
+      </div>
+      <div class="stat-item">
+        <h3 class="counter" data-target="3">0</h3>
+        <p>Active Modules</p>
+      </div>
+      <div class="stat-item">
+        <h3 class="counter" data-target="4">0</h3>
+        <p>Core Developers</p>
+      </div>
+    </div>
+
+    <section id="services" class="section">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">What We Do</span>
+        <h2>Our Expertise<span class="accent">.</span></h2>
+        <p class="subtitle">
+          Comprehensive digital solutions for modern businesses.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal-on-scroll hover-trigger">
+          <div class="service-icon">
+            <i class="ri-layout-masonry-line" aria-hidden="true"></i>
+          </div>
+          <h3>Web Development</h3>
+          <p>
+            High-performance websites using React & Next.js. SEO-optimized,
+            responsive, and ready to scale.
+          </p>
+        </div>
+        <div class="service-card reveal-on-scroll hover-trigger">
+          <div class="service-icon">
+            <i class="ri-smartphone-line" aria-hidden="true"></i>
+          </div>
+          <h3>App Development</h3>
+          <p>
+            Cross-platform mobile apps using Flutter. Native-like performance
+            for both iOS and Android.
+          </p>
+        </div>
+        <div class="service-card reveal-on-scroll hover-trigger">
+          <div class="service-icon">
+            <i class="ri-brain-line" aria-hidden="true"></i>
+          </div>
+          <h3>AI & Automation</h3>
+          <p>
+            Python-powered systems that automate workflows — from data pipelines
+            to intelligent notification engines.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Portfolio</span>
+        <h2>Selected Work<span class="accent">.</span></h2>
+      </div>
+
+      <div class="project-grid" id="cards-container">
+        <div class="card featured reveal-on-scroll hover-trigger">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-tag">Enterprise ERP</span>
+              <i
+                class="ri-arrow-right-up-line arrow-icon"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3>Library Management System</h3>
+            <p>
+              The backbone of the university library. 3-tier architecture
+              handling real-time logs and analytics.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal-on-scroll hover-trigger">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-tag">Automation</span>
+              <i
+                class="ri-arrow-right-up-line arrow-icon"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3>Exam Cell Notifier</h3>
+            <p>
+              Intelligent notification engine filtering exam updates by Course &
+              Year. Eliminates noise.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Flask</span>
+              <span class="tech-badge">Telegram API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal-on-scroll hover-trigger">
+          <div class="card-content">
+            <div class="card-top">
+              <span class="card-tag">Mobile App</span>
+              <i
+                class="ri-arrow-right-up-line arrow-icon"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <h3>PU Seminar App</h3>
+            <p>
+              Streamlined booking experience for university events. Reducing
+              conflicts to zero.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-badge">Flutter</span>
+              <span class="tech-badge">Firebase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="section tech-section">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">The Arsenal</span>
+        <h2>Technology Stack<span class="accent">.</span></h2>
+      </div>
+
+      <div class="tech-matrix">
+        <div class="tech-category reveal-on-scroll">
+          <div class="scanner-line"></div>
+          <div class="tech-cat-header">
+            <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+            <h4>Frontend</h4>
+          </div>
+          <div class="tech-list">
+            <span class="tech-pill">React.js</span>
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">Tailwind CSS</span>
+            <span class="tech-pill">GSAP</span>
+            <span class="tech-pill">Framer Motion</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal-on-scroll">
+          <div class="scanner-line"></div>
+          <div class="tech-cat-header">
+            <i class="ri-server-line" aria-hidden="true"></i>
+            <h4>Backend</h4>
+          </div>
+          <div class="tech-list">
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Express</span>
+            <span class="tech-pill">Python (Flask)</span>
+            <span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">Firebase</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal-on-scroll">
+          <div class="scanner-line"></div>
+          <div class="tech-cat-header">
+            <i class="ri-robot-line" aria-hidden="true"></i>
+            <h4>Mobile & AI</h4>
+          </div>
+          <div class="tech-list">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Dart</span>
+            <span class="tech-pill">OpenCV</span>
+            <span class="tech-pill">TensorFlow</span>
+            <span class="tech-pill">Pandas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="section">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Impact</span>
+        <h2>Field Reports<span class="accent">.</span></h2>
+        <p class="subtitle">Feedback from the departments we serve.</p>
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-card reveal-on-scroll">
+          <div class="quote-icon">
+            <i class="ri-double-quotes-l" aria-hidden="true"></i>
+          </div>
+          <p class="quote-text">
+            "The Seminar App completely eliminated our double-booking issues.
+            It's intuitive and the faculty adapted to it instantly."
+          </p>
+          <div class="impact-author">
+            <div class="author-avatar">
+              <i class="ri-user-star-line" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h4>Admin Department</h4>
+              <span>Poornima University</span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="impact-card reveal-on-scroll"
+          style="transition-delay: 0.2s"
+        >
+          <div class="quote-icon">
+            <i class="ri-double-quotes-l" aria-hidden="true"></i>
+          </div>
+          <p class="quote-text">
+            "The Library Management System handles our student logs flawlessly.
+            The analytics dashboard is a game changer."
+          </p>
+          <div class="impact-author">
+            <div class="author-avatar">
+              <i class="ri-book-read-line" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h4>Central Library</h4>
+              <span>Poornima University</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section dark-bg">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">How We Work</span>
+        <h2>From Zero to One<span class="accent">.</span></h2>
+      </div>
+      <div class="process-steps">
+        <div class="step reveal-on-scroll">
+          <div class="step-number">01</div>
+          <h3>Discovery</h3>
+          <p>
+            We analyze your problem, understand the tech requirements, and map
+            out the perfect stack.
+          </p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step reveal-on-scroll">
+          <div class="step-number">02</div>
+          <h3>Development</h3>
+          <p>
+            Agile sprints. Regular updates. We build scalable code with a focus
+            on performance and security.
+          </p>
+        </div>
+        <div class="step-line"></div>
+        <div class="step reveal-on-scroll">
+          <div class="step-number">03</div>
+          <h3>Deployment</h3>
+          <p>
+            Rigorous testing followed by a smooth launch. We don't just build;
+            we ensure it runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">The Squad</span>
+        <h2>Core Team<span class="accent">.</span></h2>
+        <p class="tagline-text">NO BOSSES. JUST BUILDERS.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal-on-scroll hover-trigger">
+          <div class="card-bg-effect"></div>
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">K</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Kshitij Soni</div>
+            <div class="team-role">Team Initiator</div>
+          </div>
+          <div class="team-divider"></div>
+          <div class="team-socials">
+            <a href="javascript:void(0)" class="social-icon" aria-label="GitHub"
+              ><i class="ri-github-fill"></i
+            ></a>
+            <a
+              href="http://www.linkedin.com/in/kshitijsoni07" class="social-icon"
+              aria-label="LinkedIn"
+              ><i class="ri-linkedin-fill"></i
+            ></a>
+          </div>
+        </div>
+        <div class="team-card reveal-on-scroll hover-trigger">
+          <div class="card-bg-effect"></div>
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">S</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Sameer Beniwal</div>
+            <div class="team-role">Core Developer</div>
+          </div>
+          <div class="team-divider"></div>
+          <div class="team-socials">
+            <a href="https://github.com/sameer-776" class="social-icon" aria-label="GitHub"
+              ><i class="ri-github-fill"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/sameer-beniwal"
+              class="social-icon"
+              aria-label="LinkedIn"
+              ><i class="ri-linkedin-fill"></i
+            ></a>
+          </div>
+        </div>
+        <div class="team-card reveal-on-scroll hover-trigger">
+          <div class="card-bg-effect"></div>
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">A</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Aryan Gaikwad</div>
+            <div class="team-role">Core Developer</div>
+          </div>
+          <div class="team-divider"></div>
+          <div class="team-socials">
+            <a href="javascript:void(0)" class="social-icon" aria-label="GitHub"
+              ><i class="ri-github-fill"></i
+            ></a>
+            <a
+              href="javascript:void(0)"
+              class="social-icon"
+              aria-label="LinkedIn"
+              ><i class="ri-linkedin-fill"></i
+            ></a>
+          </div>
+        </div>
+        <div class="team-card reveal-on-scroll hover-trigger">
+          <div class="card-bg-effect"></div>
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">M</div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Mohit Kumar</div>
+            <div class="team-role">Core Developer</div>
+          </div>
+          <div class="team-divider"></div>
+          <div class="team-socials">
+            <a href="https://github.com/mohit31kumar" class="social-icon" aria-label="GitHub"
+              ><i class="ri-github-fill"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/mohit-kumar-00bb50202/"
+              class="social-icon"
+              aria-label="LinkedIn"
+              ><i class="ri-linkedin-fill"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="contact-container reveal-on-scroll">
+        <div class="contact-left">
+          <div>
+            <span class="section-tag">Initialize Protocol</span>
+            <h2>Start Your<br />Project<span class="accent">.</span></h2>
+            <p>
+              Configure your requirements. Our system will adapt the questions
+              based on your mission type.
+            </p>
+          </div>
+
+          <div class="step-indicator-wrapper">
+            <div class="step-progress-bar">
+              <div class="step-progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="step-labels">
+              <span class="step-label active">01. Scope</span>
+              <span class="step-label">02. Specs</span>
+              <span class="step-label">03. Identity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <form id="project-form" class="contact-form">
+            <input
+              type="hidden"
+              name="access_key"
+              value="YOUR_ACCESS_KEY_HERE"
+            />
+
+            <div class="form-step active" data-step="0">
+              <h3 class="step-title">01. Mission Type</h3>
+              <p class="step-subtitle">Select the core of your requirement.</p>
+
+              <div class="radio-grid">
+                <label class="radio-card">
+                  <input
+                    type="radio"
+                    name="service_type"
+                    value="Web Development"
+                    checked
+                  />
+                  <div class="card-content">
+                    <i class="ri-layout-line"></i>
+                    <span>Website</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input
+                    type="radio"
+                    name="service_type"
+                    value="Web Application"
+                  />
+                  <div class="card-content">
+                    <i class="ri-dashboard-3-line"></i>
+                    <span>Web App / SaaS</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="service_type" value="Mobile App" />
+                  <div class="card-content">
+                    <i class="ri-smartphone-line"></i>
+                    <span>Mobile App</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input
+                    type="radio"
+                    name="service_type"
+                    value="AI Automation"
+                  />
+                  <div class="card-content">
+                    <i class="ri-robot-line"></i>
+                    <span>AI / Auto</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-step" data-step="1">
+              <h3 class="step-title">02. Specifications</h3>
+              <p class="step-subtitle">
+                Details regarding the selected module.
+              </p>
+
+              <div class="form-group">
+                <label>Timeline Target</label>
+                <select name="timeline">
+                  <option>Standard (1-2 Months)</option>
+                  <option>Urgent (< 1 Month)</option>
+                  <option>Long Term (3+ Months)</option>
+                </select>
+              </div>
+
+              <div class="dynamic-group" data-for="Web Development">
+                <div class="form-group">
+                  <label>Number of Pages (Approx)</label>
+                  <select name="pages_count">
+                    <option>1-5 Pages (Landing)</option>
+                    <option>5-10 Pages (Corporate)</option>
+                    <option>10+ Pages</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Do you have designs?</label>
+                  <select name="has_design">
+                    <option>No, I need design too</option>
+                    <option>Yes, I have Figma/Adobe XD</option>
+                  </select>
+                </div>
+              </div>
+
+              <div
+                class="dynamic-group"
+                data-for="Web Application"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label>Primary Function</label>
+                  <input
+                    type="text"
+                    name="webapp_func"
+                    placeholder="e.g. Admin Dashboard, CRM, Student Portal"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>User Roles Required</label>
+                  <input
+                    type="text"
+                    name="user_roles"
+                    placeholder="e.g. Admin, Student, Faculty"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="dynamic-group"
+                data-for="Mobile App"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label>Target Platform</label>
+                  <select name="platform">
+                    <option>Android & iOS (Flutter)</option>
+                    <option>Android Only</option>
+                    <option>iOS Only</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Key Features</label>
+                  <input
+                    type="text"
+                    name="app_features"
+                    placeholder="e.g. GPS, Camera, Push Notif."
+                  />
+                </div>
+              </div>
+
+              <div
+                class="dynamic-group"
+                data-for="AI Automation"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label>Automation Goal</label>
+                  <input
+                    type="text"
+                    name="ai_goal"
+                    placeholder="e.g. Scrape data, Chatbot, Sorting"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Data Source</label>
+                  <input
+                    type="text"
+                    name="data_source"
+                    placeholder="e.g. Excel sheets, Website, PDF"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Budget Estimate (INR)</label>
+                <input type="text" name="budget" placeholder="e.g. 20k - 50k" />
+              </div>
+            </div>
+
+            <div class="form-step" data-step="2">
+              <h3 class="step-title">03. Contact Info</h3>
+              <p class="step-subtitle">Where should we send the proposal?</p>
+
+              <div class="form-group">
+                <label>Your Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="John Doe"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="john@company.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Project Brief</label>
+                <textarea
+                  name="message"
+                  rows="3"
+                  placeholder="Any specific requirements..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="prevBtn"
+                class="secondary-btn hover-trigger"
+                style="visibility: hidden"
+              >
+                <i class="ri-arrow-left-line"></i> Back
+              </button>
+              <button
+                type="button"
+                id="nextBtn"
+                class="cta-btn hover-trigger magnetic"
+              >
+                Next Step <i class="ri-arrow-right-line"></i>
+              </button>
+              <button
+                type="submit"
+                id="submitBtn"
+                class="cta-btn hover-trigger magnetic"
+                style="display: none"
+              >
+                Initialize <i class="ri-send-plane-fill"></i>
+              </button>
+            </div>
+          </form>
+
+          <div id="success-message" class="success-message">
+            <div class="success-icon"><i class="ri-check-line"></i></div>
+            <h3>Mission Initialized</h3>
+            <p>
+              Protocol started. Our team has received your transmission and will
+              respond within 24 hours.
+            </p>
+            <button id="resetBtn" class="cta-btn hover-trigger magnetic">
+              New Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="logo">
+            <div class="logo-mark">
+              <div class="ring"></div>
+              <div class="dot"></div>
+            </div>
+            <span>TECH SUNYA<span class="accent">.</span></span>
+          </div>
+          <p class="footer-desc">
+            We are a collective of student developers and creative engineers
+            building the next generation of university software. We Believe that
+            AI won't take over your job but the people using the AI will.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Sitemap</h4>
+          <ul class="footer-links">
+            <li><a href="#work" class="hover-trigger">Projects</a></li>
+            <li><a href="#services" class="hover-trigger">Services</a></li>
+            <li><a href="#process" class="hover-trigger">Process</a></li>
+            <li><a href="#team" class="hover-trigger">The Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="javascript:void(0)" class="hover-trigger"
+                >Web Development</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="hover-trigger"
+                >App Development</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="hover-trigger"
+                >AI & Automation</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0)" class="hover-trigger"
+                >UI/UX Design</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a
+              href="javascript:void(0)"
+              class="social-btn hover-trigger"
+              aria-label="GitHub"
+              ><i class="ri-github-fill"></i
+            ></a>
+            <a
+              href="javascript:void(0)"
+              class="social-btn hover-trigger"
+              aria-label="LinkedIn"
+              ><i class="ri-linkedin-fill"></i
+            ></a>
+            <a
+              href="javascript:void(0)"
+              class="social-btn hover-trigger"
+              aria-label="Instagram"
+              ><i class="ri-instagram-line"></i
+            ></a>
+            <a
+              href="javascript:void(0)"
+              class="social-btn hover-trigger"
+              aria-label="Email"
+              ><i class="ri-mail-send-line"></i
+            ></a>
+          </div>
+          <p class="location-text">
+            <i class="ri-map-pin-line" aria-hidden="true"></i> Jaipur, Rajasthan
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Tech Sunya. By Students For Professionals.</p>
+        <div class="legal-links">
+          <a href="javascript:void(0)">Privacy Policy</a>
+          <a href="javascript:void(0)">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
