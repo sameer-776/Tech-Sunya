@@ -1750,3 +1750,18 @@ footer {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #050507; 
+}
+::-webkit-scrollbar-thumb {
+    background: #333; 
+    border-radius: 5px;
+    border: 2px solid #050507;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--orange); 
+}

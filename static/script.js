@@ -2,9 +2,82 @@ document.addEventListener("DOMContentLoaded", () => {
   gsap.registerPlugin(ScrollTrigger);
 
   /* =====================
-     1. MOBILE MENU
-  ====================== */
+       0. LOAD DYNAMIC DATA (SAFE RENDER FIX)
+    ====================== */
+  async function loadDynamicContent() {
+    try {
+      const response = await fetch("/api/data");
+      const data = await response.json();
+
+      // 1. Update Stats
+      if (data.stats) {
+        document.querySelectorAll(".counter").forEach((el, index) => {
+          if (index === 0) el.innerText = data.stats.launch;
+          if (index === 1) el.setAttribute("data-target", data.stats.uptime);
+          if (index === 2) el.setAttribute("data-target", data.stats.modules);
+          if (index === 3) el.setAttribute("data-target", data.stats.devs);
+        });
+      }
+
+      // 2. Update Projects (SAFE RENDER)
+      const projectContainer = document.getElementById("cards-container");
+      if (projectContainer && data.projects && data.projects.length > 0) {
+        // Build HTML in memory first to prevent partial/empty renders on error
+        const newHtml = data.projects
+          .map((p) => {
+            // Safety: ensure stack is array
+            const stack = Array.isArray(p.stack) ? p.stack : [];
+
+            return `
+            <div class="card reveal-on-scroll hover-trigger">
+              <div class="card-content">
+                <div class="card-top">
+                  <span class="card-tag">${p.tag || "Project"}</span>
+                  <i class="ri-arrow-right-up-line arrow-icon"></i>
+                </div>
+                <h3>${p.title || "Untitled"}</h3>
+                <p>${p.desc || ""}</p>
+                <div class="tech-stack">
+                  ${stack
+                    .map((s) => `<span class="tech-badge">${s}</span>`)
+                    .join("")}
+                </div>
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        // Only swap if we actually generated content
+        if (newHtml.trim().length > 0) {
+          projectContainer.innerHTML = newHtml;
+          // Re-bind hover effects to new cards
+          bindCardEffects();
+          // Re-trigger GSAP reveal animations for new elements
+          document.querySelectorAll(".card.reveal-on-scroll").forEach((el) => {
+            gsap.set(el, { opacity: 1, y: 0 }); // Reset for immediate visibility or re-animate
+          });
+        }
+      }
+    } catch (e) {
+      console.log("Running in static mode or fetch failed:", e);
+      // Hardcoded HTML remains if fetch fails
+    }
+  }
+  loadDynamicContent();
+
+  /* =====================
+       REMAINDER OF SCRIPT (Mobile Menu, Particles, etc.)
+       (Keep the rest of your existing script.js below this line)
+    ====================== */
+
+  // ... Paste the rest of your original script.js here ...
+  // (Mobile Menu, Smooth Scroll, Neural Background, Tilt, etc.)
+
+  /* =====================
+       1. MOBILE MENU
+    ====================== */
   const mobileToggle = document.querySelector(".mobile-toggle");
+  // ... (existing code)
   const mobileOverlay = document.querySelector(".mobile-menu-overlay");
   const closeMenu = document.querySelector(".close-menu");
   const mobileLinks = document.querySelectorAll(".mobile-link");
@@ -38,18 +111,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================
-     2. SMOOTH ANCHOR SCROLL (DESKTOP)
-  ====================== */
+       2. SMOOTH ANCHOR SCROLL
+    ====================== */
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (anchor.classList.contains("mobile-link")) return;
-
     anchor.addEventListener("click", (e) => {
       const targetId = anchor.getAttribute("href");
       if (!targetId || targetId === "#") return;
-
       const targetElem = document.querySelector(targetId);
       if (!targetElem) return;
-
       e.preventDefault();
       const offset = document.querySelector(".navbar")?.offsetHeight || 70;
       const top =
@@ -59,171 +129,161 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =====================
-     3. NEURAL BACKGROUND (OPTIMIZED)
-  ====================== */
+       3. NEURAL BACKGROUND
+    ====================== */
   const canvas = document.getElementById("bg-canvas");
-  const ctx = canvas.getContext("2d");
-  let width,
-    height,
-    particles = [];
-  const isMobile = window.innerWidth < 768;
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let width,
+      height,
+      particles = [];
+    const isMobile = window.innerWidth < 768;
 
-  const config = {
-    particleCount: isMobile ? 35 : 80,
-    connectionDistance: isMobile ? 110 : 140,
-    mouseDistance: isMobile ? 0 : 230,
-    particleSpeed: 0.4,
-    color: "rgba(255, 255, 255, 0.12)",
-  };
+    const config = {
+      particleCount: isMobile ? 35 : 80,
+      connectionDistance: isMobile ? 110 : 140,
+      mouseDistance: isMobile ? 0 : 230,
+      particleSpeed: 0.4,
+      color: "rgba(255, 255, 255, 0.12)",
+    };
 
-  function resizeCanvas() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * config.particleSpeed;
-      this.vy = (Math.random() - 0.5) * config.particleSpeed;
-      this.size = Math.random() * 1.6 + 0.6;
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     }
 
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * config.particleSpeed;
+        this.vy = (Math.random() - 0.5) * config.particleSpeed;
+        this.size = Math.random() * 1.6 + 0.6;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = config.color;
+        ctx.fill();
+      }
     }
 
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = config.color;
-      ctx.fill();
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < config.particleCount; i++)
+        particles.push(new Particle());
     }
-  }
 
-  function initParticles() {
-    particles = [];
-    for (let i = 0; i < config.particleCount; i++) {
-      particles.push(new Particle());
+    const mouse = { x: null, y: null };
+    if (!isMobile) {
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
     }
-  }
 
-  const mouse = { x: null, y: null };
+    function animateBackground() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = dx * dx + dy * dy;
+          if (dist < config.connectionDistance * config.connectionDistance) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 255, 255, ${
+              1 - Math.sqrt(dist) / config.connectionDistance
+            })`;
+            ctx.lineWidth = 0.45;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+        if (!isMobile && mouse.x !== null) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < config.mouseDistance) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 106, 42, ${
+              1 - dist / config.mouseDistance
+            })`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateBackground);
+    }
 
-  if (!isMobile) {
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
     });
-  }
-
-  function animateBackground() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.update();
-      p.draw();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
-        const distance = dx * dx + dy * dy;
-        if (distance < config.connectionDistance * config.connectionDistance) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 255, 255, ${
-            1 - Math.sqrt(distance) / config.connectionDistance
-          })`;
-          ctx.lineWidth = 0.45;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-
-      if (!isMobile && mouse.x !== null) {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < config.mouseDistance) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 106, 42, ${
-            1 - dist / config.mouseDistance
-          })`;
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    requestAnimationFrame(animateBackground);
-  }
-
-  window.addEventListener("resize", () => {
     resizeCanvas();
     initParticles();
-  });
-
-  resizeCanvas();
-  initParticles();
-  animateBackground();
+    animateBackground();
+  }
 
   /* =====================
-     4. CARD TILT (THROTTLED)
-  ====================== */
-  document.querySelectorAll(".card").forEach((card) => {
-    let ticking = false;
-
-    card.addEventListener("mousemove", (e) => {
-      if (ticking) return;
-      ticking = true;
-
-      window.requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -8;
-        const rotateY = ((x - centerX) / centerX) * 8;
-
-        card.style.setProperty("--card-x", `${x}px`);
-        card.style.setProperty("--card-y", `${y}px`);
-
-        gsap.to(card, {
-          rotationX: rotateX,
-          rotationY: rotateY,
-          transformPerspective: 900,
-          scale: 1.02,
-          duration: 0.12,
-          ease: "power1.out",
+       4. CARD TILT (REUSABLE FUNCTION)
+    ====================== */
+  function bindCardEffects() {
+    document.querySelectorAll(".card").forEach((card) => {
+      let ticking = false;
+      card.addEventListener("mousemove", (e) => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -8;
+          const rotateY = ((x - centerX) / centerX) * 8;
+          card.style.setProperty("--card-x", `${x}px`);
+          card.style.setProperty("--card-y", `${y}px`);
+          gsap.to(card, {
+            rotationX: rotateX,
+            rotationY: rotateY,
+            transformPerspective: 900,
+            scale: 1.02,
+            duration: 0.12,
+            ease: "power1.out",
+          });
+          ticking = false;
         });
-
-        ticking = false;
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, {
+          rotationX: 0,
+          rotationY: 0,
+          scale: 1,
+          duration: 0.5,
+          ease: "elastic.out(1, 0.5)",
+        });
       });
     });
-
-    card.addEventListener("mouseleave", () => {
-      gsap.to(card, {
-        rotationX: 0,
-        rotationY: 0,
-        scale: 1,
-        duration: 0.5,
-        ease: "elastic.out(1, 0.5)",
-      });
-    });
-  });
+  }
+  bindCardEffects();
 
   /* =====================
-     5. SERVICE SPOTLIGHT (MOUSE)
-  ====================== */
+       5. SERVICE SPOTLIGHT
+    ====================== */
   document.querySelectorAll(".service-card").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
@@ -235,8 +295,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =====================
-     6. SCRAMBLE TEXT
-  ====================== */
+       6. SCRAMBLE TEXT
+    ====================== */
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
   document.querySelectorAll(".scramble-text").forEach((element) => {
     element.addEventListener("mouseover", (event) => {
@@ -251,17 +311,16 @@ document.addEventListener("DOMContentLoaded", () => {
             return letters[Math.floor(Math.random() * 26)];
           })
           .join("");
-        if (iteration >= originalText.length) {
+        if (iteration >= originalText.length)
           clearInterval(event.target._interval);
-        }
         iteration += 1 / 3;
       }, 30);
     });
   });
 
   /* =====================
-     7. MAGNETIC BUTTONS
-  ====================== */
+       7. MAGNETIC BUTTONS
+    ====================== */
   document.querySelectorAll(".magnetic").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
@@ -274,20 +333,14 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "power2.out",
       });
     });
-
     btn.addEventListener("mouseleave", () => {
-      gsap.to(btn, {
-        x: 0,
-        y: 0,
-        duration: 0.5,
-        ease: "elastic.out(1, 0.3)",
-      });
+      gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
     });
   });
 
   /* =====================
-     8. TECH SCANNER (ONE-TIME)
-  ====================== */
+       8. TECH SCANNER
+    ====================== */
   document.querySelectorAll(".tech-category").forEach((card) => {
     const scanner = card.querySelector(".scanner-line");
     if (scanner) {
@@ -295,18 +348,14 @@ document.addEventListener("DOMContentLoaded", () => {
         top: "180%",
         duration: 2,
         ease: "power2.inOut",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 75%",
-          once: true,
-        },
+        scrollTrigger: { trigger: card, start: "top 75%", once: true },
       });
     }
   });
 
   /* =====================
-     9. PROCESS LINE FILL
-  ====================== */
+       9. PROCESS LINE FILL
+    ====================== */
   document.querySelectorAll(".step").forEach((step) => {
     const nextLine = step.nextElementSibling;
     if (nextLine && nextLine.classList.contains("step-line")) {
@@ -319,39 +368,33 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =====================
-   10. ROTATING TACTICAL CURSOR (FINAL LOGIC FIX)
-====================== */
+       10. TACTICAL CURSOR
+    ====================== */
   const cursorDot = document.querySelector(".cursor-dot");
   const cursorOutline = document.querySelector(".cursor-outline");
   const cursorRipple = document.querySelector(".cursor-ripple");
   const isDesktop = window.innerWidth >= 769;
 
   if (isDesktop && cursorOutline) {
+    document.body.classList.add("custom-cursor-active");
     gsap.set(cursorDot, { opacity: 1 });
     gsap.set(cursorOutline, { opacity: 1, xPercent: -50, yPercent: -50 });
 
-    // 1. INITIALIZE ROTATION ENGINE
     let rotateTween = gsap.to(cursorOutline, {
       rotation: 360,
       duration: 10,
       repeat: -1,
       ease: "linear",
     });
+    let mouseX = 0,
+      mouseY = 0,
+      isHovering = false;
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let isHovering = false;
-
-    // 2. MOUSE MOVEMENT
     window.addEventListener("mousemove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-
-      // Dot follows instantly
       gsap.to(cursorDot, { x: mouseX, y: mouseY, duration: 0.1 });
-
-      // Outline follows mouse ONLY if not hovering a button
-      if (!isHovering) {
+      if (!isHovering)
         gsap.to(cursorOutline, {
           x: mouseX,
           y: mouseY,
@@ -359,56 +402,74 @@ document.addEventListener("DOMContentLoaded", () => {
           ease: "power2.out",
           overwrite: "auto",
         });
-      }
     });
 
-    // 3. HOVER LOGIC
+    // SCROLL RESET
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (isHovering) {
+          isHovering = false;
+          cursorOutline.classList.remove("hovered");
+          gsap.to(cursorOutline, {
+            width: 30,
+            height: 30,
+            borderRadius: "0px",
+            rotation: 0,
+            opacity: 1,
+            duration: 0.2,
+            onComplete: () => {
+              gsap.killTweensOf(cursorOutline);
+              rotateTween = gsap.to(cursorOutline, {
+                rotation: 360,
+                duration: 10,
+                repeat: -1,
+                ease: "linear",
+              });
+            },
+          });
+          gsap.set(cursorDot, { x: mouseX, y: mouseY });
+          gsap.set(cursorOutline, { x: mouseX, y: mouseY });
+        }
+      },
+      { passive: true }
+    );
+
     const interactables = document.querySelectorAll(
       "a, button, .hover-trigger, input, textarea, .card, .radio-card"
     );
-
     interactables.forEach((el) => {
       el.addEventListener("mouseenter", () => {
         isHovering = true;
         cursorOutline.classList.add("hovered");
-
-        // A. KILL ALL ANIMATIONS (Stops rotation & prevents conflicts)
         gsap.killTweensOf(cursorOutline);
-
-        // B. SNAP TO BUTTON
         const rect = el.getBoundingClientRect();
         const style = window.getComputedStyle(el);
-
         gsap.to(cursorOutline, {
           x: rect.left + rect.width / 2,
           y: rect.top + rect.height / 2,
           width: rect.width + 12,
           height: rect.height + 12,
-          rotation: 0, // Force angle to 0
+          rotation: 0,
           borderRadius: style.borderRadius || "0px",
           duration: 0.2,
           ease: "back.out(1.2)",
         });
-
         gsap.to(cursorDot, { opacity: 0, duration: 0.1 });
       });
-
       el.addEventListener("mouseleave", () => {
         isHovering = false;
         cursorOutline.classList.remove("hovered");
-
-        // A. RESTORE SHAPE
         gsap.to(cursorOutline, {
           width: 30,
           height: 30,
-          borderRadius: "0px", // Back to square brackets
-          rotation: 0, // Ensure we are at 0 before spinning
+          borderRadius: "0px",
+          rotation: 0,
           opacity: 1,
           duration: 0.2,
           onComplete: () => {
-            // B. RESTART ROTATION (Only if we haven't entered another button)
             if (!isHovering) {
-              gsap.killTweensOf(cursorOutline); // Safety check
+              gsap.killTweensOf(cursorOutline);
               rotateTween = gsap.to(cursorOutline, {
                 rotation: 360,
                 duration: 10,
@@ -418,10 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           },
         });
-
         gsap.to(cursorDot, { opacity: 1, duration: 0.1 });
-
-        // C. RESUME MOUSE FOLLOW
         gsap.to(cursorOutline, {
           x: mouseX,
           y: mouseY,
@@ -430,8 +488,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
     });
-
-    // 4. CLICK RIPPLE
     window.addEventListener("mousedown", (e) => {
       cursorRipple.style.left = e.clientX + "px";
       cursorRipple.style.top = e.clientY + "px";
@@ -440,9 +496,10 @@ document.addEventListener("DOMContentLoaded", () => {
       cursorRipple.classList.add("active");
     });
   }
+
   /* =====================
-     11. REVEALS & HERO ANIMATIONS
-  ====================== */
+       11. REVEALS & HERO ANIMATIONS
+    ====================== */
   gsap.to(".fade-in-up", {
     y: 0,
     opacity: 1,
@@ -450,13 +507,9 @@ document.addEventListener("DOMContentLoaded", () => {
     stagger: 0.18,
     ease: "power3.out",
   });
-
   document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
     gsap.to(el, {
-      scrollTrigger: {
-        trigger: el,
-        start: "top 85%",
-      },
+      scrollTrigger: { trigger: el, start: "top 85%" },
       y: 0,
       opacity: 1,
       duration: 0.9,
@@ -464,18 +517,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* =====================
-     12. TYPEWRITER
-  ====================== */
-  const typeText = document.querySelector(".typewriter-text");
-  if (typeText) {
-    new Typewriter(typeText, {
-      strings: [
-        "ENTERPRISE SOLUTIONS.",
-        "AI SYSTEMS.",
-        "SCALABLE APPS.",
-        "CAMPUS SOFTWARE.",
-      ],
+  if (document.querySelector(".typewriter-text")) {
+    new Typewriter(".typewriter-text", {
+      strings: ["ENTERPRISE SOLUTIONS.", "AI SYSTEMS.", "SCALABLE APPS."],
       autoStart: true,
       loop: true,
       delay: 70,
@@ -485,8 +529,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =====================
-     13. STATS COUNTER
-  ====================== */
+       12. STATS & SCROLL BAR
+    ====================== */
   let statsAnimated = false;
   ScrollTrigger.create({
     trigger: ".stats-strip",
@@ -495,82 +539,71 @@ document.addEventListener("DOMContentLoaded", () => {
     onEnter: () => {
       if (statsAnimated) return;
       document.querySelectorAll(".counter").forEach((counter) => {
-        const target = +counter.getAttribute("data-target");
-        gsap.to(counter, {
-          innerText: target,
-          duration: 2,
-          snap: { innerText: 1 },
-          ease: "power2.out",
-        });
+        const target = counter.getAttribute("data-target") || 0;
+        if (!isNaN(target)) {
+          gsap.to(counter, {
+            innerText: target,
+            duration: 2,
+            snap: { innerText: 1 },
+            ease: "power2.out",
+          });
+        }
       });
       statsAnimated = true;
     },
   });
 
-  /* =====================
-     14. NAVBAR SCROLL STATE
-  ====================== */
   const navbar = document.querySelector(".navbar");
-  const handleNavScroll = () => {
-    if (!navbar) return;
-    if (window.scrollY > 50) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
-  };
-
-  window.addEventListener("scroll", handleNavScroll);
-  handleNavScroll();
-
-  /* =====================
-     15. SCROLL PROGRESS BAR
-  ====================== */
   const scrollProgress = document.querySelector(".scroll-progress");
-  const updateScrollProgress = () => {
-    if (!scrollProgress) return;
-    const scrollTop = window.scrollY;
-    const docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollProgress.style.width = `${progress}%`;
-  };
-
-  window.addEventListener("scroll", updateScrollProgress);
-  updateScrollProgress();
+  let scrollTicking = false;
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        if (navbar) {
+          scrollTop > 50
+            ? navbar.classList.add("scrolled")
+            : navbar.classList.remove("scrolled");
+        }
+        if (scrollProgress) {
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          scrollProgress.style.width = `${
+            docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+          }%`;
+        }
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  });
 
   /* =====================
-     16. MULTI-STEP FORM LOGIC (DYNAMIC)
-  ====================== */
+       13. MULTI-STEP FORM
+    ====================== */
   const steps = document.querySelectorAll(".form-step");
   const progressFill = document.getElementById("progress-fill");
   const stepLabels = document.querySelectorAll(".step-label");
   const nextBtn = document.getElementById("nextBtn");
   const prevBtn = document.getElementById("prevBtn");
   const submitBtn = document.getElementById("submitBtn");
-  const serviceRadios = document.querySelectorAll('input[name="service_type"]');
   const dynamicGroups = document.querySelectorAll(".dynamic-group");
-
   let currentStep = 0;
 
-  // 1. Show/Hide Dynamic Questions based on Selection in Step 1
   function updateDynamicFields() {
     const checkedRadio = document.querySelector(
       'input[name="service_type"]:checked'
     );
     if (!checkedRadio) return;
     const selectedService = checkedRadio.value;
-
     dynamicGroups.forEach((group) => {
       if (group.dataset.for === selectedService) {
         group.style.display = "block";
-        // Enable inputs so they submit
         group
           .querySelectorAll("input, select")
           .forEach((i) => (i.disabled = false));
       } else {
         group.style.display = "none";
-        // Disable inputs so they don't submit/validate
         group
           .querySelectorAll("input, select")
           .forEach((i) => (i.disabled = true));
@@ -578,20 +611,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Update Visual State (Progress bar, Labels, Buttons)
   function updateFormState() {
     steps.forEach((step, index) => {
-      if (index === currentStep) {
-        step.classList.add("active");
-      } else {
-        step.classList.remove("active");
-      }
+      if (index === currentStep) step.classList.add("active");
+      else step.classList.remove("active");
     });
-
-    // 0 = 33%, 1 = 66%, 2 = 100%
     const progress = ((currentStep + 1) / steps.length) * 100;
-    progressFill.style.width = `${progress}%`;
-
+    if (progressFill) progressFill.style.width = `${progress}%`;
     stepLabels.forEach((label, index) => {
       if (index <= currentStep) {
         label.classList.add("active");
@@ -601,20 +627,17 @@ document.addEventListener("DOMContentLoaded", () => {
         label.style.color = "#666";
       }
     });
-
-    // Button Visibility
-    prevBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
-
+    if (prevBtn)
+      prevBtn.style.visibility = currentStep === 0 ? "hidden" : "visible";
     if (currentStep === steps.length - 1) {
-      nextBtn.style.display = "none";
-      submitBtn.style.display = "inline-flex";
+      if (nextBtn) nextBtn.style.display = "none";
+      if (submitBtn) submitBtn.style.display = "inline-flex";
     } else {
-      nextBtn.style.display = "inline-flex";
-      submitBtn.style.display = "none";
+      if (nextBtn) nextBtn.style.display = "inline-flex";
+      if (submitBtn) submitBtn.style.display = "none";
     }
   }
 
-  // 3. Simple Validation
   function validateStep() {
     const currentInputs = steps[currentStep].querySelectorAll(
       "input:not([disabled]), select:not([disabled]), textarea"
@@ -630,40 +653,38 @@ document.addEventListener("DOMContentLoaded", () => {
     return isValid;
   }
 
-  // --- Event Listeners ---
-
-  // Service selection change
-  serviceRadios.forEach((radio) => {
-    radio.addEventListener("change", updateDynamicFields);
+  document.querySelectorAll(".radio-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const input = card.querySelector("input");
+      if (input) {
+        input.checked = true;
+        updateDynamicFields();
+        gsap.fromTo(card, { scale: 0.95 }, { scale: 1, duration: 0.2 });
+      }
+    });
   });
 
-  // Initial Run
   if (dynamicGroups.length > 0) updateDynamicFields();
   if (steps.length > 0) updateFormState();
 
-  // Next Button
-  if (nextBtn) {
+  if (nextBtn)
     nextBtn.addEventListener("click", () => {
       if (validateStep() && currentStep < steps.length - 1) {
         currentStep++;
         updateFormState();
       }
     });
-  }
-
-  // Prev Button
-  if (prevBtn) {
+  if (prevBtn)
     prevBtn.addEventListener("click", () => {
       if (currentStep > 0) {
         currentStep--;
         updateFormState();
       }
     });
-  }
 
   /* =====================
-     17. AJAX SUBMISSION (Prevents Redirect)
-  ====================== */
+       14. AJAX SUBMISSION
+    ====================== */
   const contactForm = document.getElementById("project-form");
   const successMsg = document.getElementById("success-message");
   const resetBtn = document.getElementById("resetBtn");
@@ -676,22 +697,18 @@ document.addEventListener("DOMContentLoaded", () => {
       submitBtn.disabled = true;
 
       const formData = new FormData(contactForm);
-      const json = JSON.stringify(Object.fromEntries(formData));
+      const json = Object.fromEntries(formData);
 
-      fetch("https://api.web3forms.com/submit", {
+      fetch("/api/submit_form", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: json,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(json),
       })
-        .then((response) => {
-          if (response.status == 200) {
-            // Hide Form, Show Success
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
             contactForm.style.display = "none";
             successMsg.style.display = "flex";
-            // Fade out progress bar wrapper
             const wrapper = document.querySelector(".step-indicator-wrapper");
             if (wrapper) wrapper.style.opacity = "0";
           } else {
@@ -705,8 +722,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
   }
-
-  // Reset to start over
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       successMsg.style.display = "none";

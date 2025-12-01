@@ -1,0 +1,74 @@
+{
+    "config": {
+        "open_for_work": true
+    },
+    "projects": [
+        {
+            "desc": "A complete 3-tier architecture system for university library management handling student logs, book issues, and fine calculation.",
+            "id": 1,
+            "stack": [
+                "CSS3",
+                "JavaScript",
+                "HTML5",
+                "MySQL"
+            ],
+            "tag": "Enterprise ERP",
+            "title": "Library Management System",
+            "updates": [
+                {
+                    "author": "admin",
+                    "date": "1 Dec, 00:34",
+                    "text": "Project finished and succesfully deployed on 22nd Auguest"
+                },
+                {
+                    "author": "Kshitij",
+                    "date": "20 Nov",
+                    "text": "Finalized the admin dashboard UI."
+                },
+                {
+                    "author": "Sameer",
+                    "date": "18 Nov",
+                    "text": "Fixed login authentication bug."
+                }
+            ]
+        },
+        {
+            "desc": "Python-based notification engine that filters university notices by course and year, sending alerts via Telegram API.",
+            "id": 2,
+            "stack": [
+                "Python",
+                "Flask",
+                "HTML5",
+                "CSS3",
+                "JavaScript"
+            ],
+            "tag": "Automation",
+            "title": "Exam Cell Notifier",
+            "updates": []
+        },
+        {
+            "desc": "Flutter application for booking seminar halls to prevent schedule conflicts between departments.",
+            "id": 3,
+            "stack": [
+                "Flutter",
+                "Firebase",
+                "Dart"
+            ],
+            "tag": "Mobile App",
+            "title": "PU Seminar App",
+            "updates": []
+        }
+    ],
+    "stats": {
+        "devs": "4",
+        "launch": "Aug '24",
+        "modules": "5",
+        "uptime": "99.9"
+    },
+    "team": [
+        {
+            "name": "Agent",
+            "role": "Dev"
+        }
+    ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Sunya | Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_style.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="brand"><div class="logo-mark"><div class="dot"></div></div><span>ADMIN</span></div>
+            <div class="user-profile">
+                <div class="avatar">{{ user[0].upper() }}</div>
+                <div class="user-info"><span class="name">{{ user }}</span><span class="status">Online</span></div>
+            </div>
+            <nav class="menu">
+                <button class="menu-btn active" data-tab="dashboard"><i class="ri-dashboard-3-line"></i> Dashboard</button>
+                <button class="menu-btn" data-tab="projects"><i class="ri-stack-line"></i> Projects</button>
+                <button class="menu-btn" data-tab="team"><i class="ri-team-line"></i> Squad</button>
+                <button class="menu-btn" data-tab="inbox"><i class="ri-mail-line"></i> Inbox</button>
+                <button class="menu-btn" data-tab="logs"><i class="ri-file-list-3-line"></i> Logs</button>
+                <button class="menu-btn" data-tab="settings"><i class="ri-lock-password-line"></i> Security</button>
+            </nav>
+            <button class="logout-btn" onclick="logoutConfirm()"><i class="ri-logout-box-line"></i> TERMINATE</button>
+        </aside>
+
+        <main class="main-content">
+            
+            <div id="dashboard" class="tab-content active">
+                <header class="content-header">
+                    <h1>Command Center</h1>
+                    <button class="save-btn" onclick="saveChanges()"><i class="ri-upload-cloud-2-line"></i> PUSH UPDATES</button>
+                </header>
+                
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-label">Launch Date</span>
+                        <input type="text" id="stat-launch" class="stat-value" value="Aug '24">
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">System Uptime</span>
+                        <div style="display:flex; align-items:baseline;"><input type="number" id="stat-uptime" class="stat-value" value="99"><span>%</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active Modules</span>
+                        <input type="number" id="stat-modules" class="stat-value" value="3">
+                    </div>
+                    <div class="stat-card" style="border-color:var(--orange);">
+                        <span class="stat-label" id="commission-text" style="color:var(--orange)">STATUS: OPEN</span>
+                        <div style="margin-top:5px;">
+                            <label class="switch"><input type="checkbox" id="commission-toggle" onchange="toggleComm()"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card" style="width: 200px; margin-bottom: 25px;">
+                    <span class="stat-label">Core Developers</span>
+                    <input type="number" id="stat-devs" class="stat-value" value="4">
+                </div>
+            </div>
+
+            <div id="projects" class="tab-content">
+                <header class="content-header"><h1>Active Protocols</h1><button class="add-btn" onclick="addProject()">+ NEW PROJECT</button></header>
+                <div id="projects-container"></div>
+            </div>
+
+            <div id="team" class="tab-content">
+                <header class="content-header"><h1>Squad Roster</h1><button class="add-btn" onclick="addTeam()">+ ADD AGENT</button></header>
+                <div id="team-container" class="grid-container"></div>
+            </div>
+
+            <div id="inbox" class="tab-content">
+                <header class="content-header"><h1>Secure Inbox</h1></header>
+                <div id="inbox-container"></div>
+            </div>
+
+            <div id="logs" class="tab-content">
+                <header class="content-header"><h1>System Audit</h1></header>
+                <div class="control-card">
+                    <table style="width:100%; border-collapse:collapse;"><tbody id="logs-body"></tbody></table>
+                </div>
+            </div>
+
+            <div id="settings" class="tab-content">
+                <header class="content-header"><h1>Security Protocols</h1></header>
+                <div class="grid-container">
+                    <div class="control-card">
+                        <div style="margin-bottom:15px; font-weight:700;">CHANGE PASSWORD</div>
+                        <input type="password" id="cp-current" placeholder="Current Password" style="margin-bottom:10px;">
+                        <input type="password" id="cp-new" placeholder="New Password" style="margin-bottom:15px;">
+                        <button class="save-btn" onclick="changeMyPassword()" style="width:100%; justify-content:center;">UPDATE CREDENTIALS</button>
+                    </div>
+                    <div class="control-card">
+                        <div style="margin-bottom:15px; font-weight:700;">REGISTER NEW ADMIN</div>
+                        <input type="text" id="nu-username" placeholder="Username" style="margin-bottom:10px;">
+                        <input type="password" id="nu-password" placeholder="Initial Password" style="margin-bottom:15px;">
+                        <button class="add-btn" onclick="addNewUser()" style="width:100%; justify-content:center;">CREATE ACCOUNT</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-title"><i class="ri-alert-fill" style="color:var(--orange)"></i> CONFIRM ACTION</div>
+            <p id="modal-msg" class="modal-msg">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-cancel" onclick="closeModal()">CANCEL</button>
+                <button id="modal-confirm-btn" class="modal-btn modal-confirm">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>window.CURRENT_USER = "{{ user }}";</script>
+    <script src="{{ url_for('static', filename='admin_script.js') }}"></script>
+</body>
+</html>

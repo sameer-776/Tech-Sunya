@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Sunya | Security Gate</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --orange: #ff6a2a;
+        --bg: #050507;
+        --surface: #101218;
+      }
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: white;
+        font-family: "Outfit", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Animated Grid Background */
+      .login-bg-overlay {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: -1;
+        mask-image: radial-gradient(circle, black 40%, transparent 80%);
+      }
+
+      .login-container {
+        background: rgba(16, 18, 24, 0.6);
+        padding: 50px 40px;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 420px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+        position: relative;
+        overflow: hidden;
+        animation: card-entry 0.8s ease-out;
+      }
+
+      /* The Blue/Orange Scanner Line */
+      .scanner-line {
+        position: absolute;
+        top: -10%;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--orange);
+        box-shadow: 0 0 15px var(--orange);
+        animation: scan-entry 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        opacity: 0;
+      }
+
+      .login-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .logo-mark {
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--orange);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--orange);
+        border-radius: 50%;
+      }
+
+      h2 {
+        margin: 0;
+        letter-spacing: 3px;
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+      .sub-text {
+        color: #666;
+        font-size: 0.8rem;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* Inputs */
+      .input-group {
+        position: relative;
+        margin-bottom: 25px;
+      }
+
+      .icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+        transition: 0.3s;
+      }
+
+      input {
+        width: 100%;
+        padding: 16px 16px 16px 45px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 10px;
+        font-family: inherit;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        background: rgba(255, 106, 42, 0.05);
+        border-color: var(--orange);
+        box-shadow: 0 0 15px rgba(255, 106, 42, 0.2);
+      }
+
+      input:focus + .input-border {
+        width: 100%;
+      }
+      input:focus ~ .icon {
+        color: var(--orange);
+      }
+
+      /* Button */
+      button {
+        width: 100%;
+        padding: 16px;
+        background: var(--orange);
+        border: none;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+        margin-top: 10px;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 106, 42, 0.4);
+      }
+
+      .error {
+        color: #ff4444;
+        margin-top: 20px;
+        font-size: 0.85rem;
+        display: none;
+        text-align: center;
+        background: rgba(255, 0, 0, 0.1);
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 0, 0, 0.2);
+      }
+
+      @keyframes scan-entry {
+        0% {
+          top: -10%;
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+          box-shadow: 0 0 30px var(--orange);
+        }
+        100% {
+          top: 110%;
+          opacity: 0;
+        }
+      }
+
+      @keyframes card-entry {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-bg-overlay"></div>
+    <div class="login-container">
+      <div class="scanner-line"></div>
+      <div class="login-header">
+        <div class="logo-mark"><div class="dot"></div></div>
+        <h2>IDENTIFY</h2>
+      </div>
+      <p class="sub-text">Restricted Access // Level 5 Clearance</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <i class="ri-user-line icon"></i>
+          <input
+            type="text"
+            id="username"
+            placeholder="Agent ID"
+            required
+            autocomplete="off"
+          />
+          <div class="input-border"></div>
+        </div>
+        <div class="input-group">
+          <i class="ri-lock-password-line icon"></i>
+          <input type="password" id="password" placeholder="Passkey" required />
+          <div class="input-border"></div>
+        </div>
+        <button type="submit" id="submitBtn">
+          <span class="btn-text">INITIALIZE LINK</span>
+          <span class="btn-glitch"></span>
+        </button>
+        <div class="error" id="errorMsg">Access Denied</div>
+      </form>
+    </div>
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const errorMsg = document.getElementById("errorMsg");
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // 1. UI Feedback (Show user something is happening)
+        submitBtn.disabled = true;
+        submitBtn.innerText = "VERIFYING...";
+        errorMsg.style.display = "none";
+
+        const u = document.getElementById("username").value;
+        const p = document.getElementById("password").value;
+
+        try {
+          // 2. Network Request
+          console.log("Attempting login for:", u);
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: u, password: p }),
+          });
+
+          // 3. Check if response is actually JSON (Handles Server Crashes/500 Errors)
+          const contentType = res.headers.get("content-type");
+          if (!contentType || !contentType.includes("application/json")) {
+            throw new Error(
+              "Server Error: Backend returned non-JSON response. Check Python Console."
+            );
+          }
+
+          const data = await res.json();
+          console.log("Server response:", data);
+
+          if (data.success) {
+            window.location.href = "/admin/dashboard";
+          } else {
+            throw new Error(data.message || "Invalid Credentials");
+          }
+        } catch (err) {
+          console.error("Login Failed:", err);
+          errorMsg.style.display = "block";
+          errorMsg.innerText = err.message;
+
+          // Reset Button
+          submitBtn.disabled = false;
+          submitBtn.innerText = "INITIALIZE";
+        }
+      });
+    </script>
+  </body>
+</html>
